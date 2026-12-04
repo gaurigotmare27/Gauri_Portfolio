@@ -1,0 +1,35 @@
+import { PageIntroOverlay } from "@/components/animations/PageIntroOverlay";
+import { AmbientParticles } from "@/components/animations/AmbientParticles";
+import { GsapScrollOrchestrator } from "@/components/animations/GsapScrollOrchestrator";
+import { Navbar } from "@/components/Navigation/Navbar";
+import { HeroSection } from "@/components/Hero/HeroSection";
+import { AboutSection } from "@/components/About/AboutSection";
+import { SkillsSection } from "@/components/Skills/SkillsSection";
+import { ProjectsSection } from "@/components/Projects/ProjectsSection";
+import { ExperienceSection } from "@/components/Experience/ExperienceSection";
+import { AchievementsSection } from "@/components/Achievements/AchievementsSection";
+import { ContactSection } from "@/components/Contact/ContactSection";
+import { Footer } from "@/components/Footer/Footer";
+
+export default function HomePage() {
+  return (
+    <div className="midnight-atmosphere editorial-grid-bg relative min-h-screen overflow-x-hidden">
+      <PageIntroOverlay />
+      <AmbientParticles />
+      <GsapScrollOrchestrator />
+      <Navbar />
+
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <AchievementsSection />
+        <ContactSection />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

@@ -1,0 +1,299 @@
+"use client";
+
+import { motion } from "framer-motion";
+import type { ArtworkVariant } from "@/data/projects";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
+
+interface ProjectArtworkProps {
+  variant: ArtworkVariant;
+  accentPrimary: string;
+  accentSecondary: string;
+  isActive?: boolean;
+  title: string;
+}
+
+export function ProjectArtwork({
+  variant,
+  accentPrimary,
+  accentSecondary,
+  isActive = false,
+  title,
+}: ProjectArtworkProps) {
+  const reducedMotion = useReducedMotionSafe();
+
+  return (
+    <div
+      className="relative h-full w-full overflow-hidden bg-[#050b1e]"
+      aria-label={`${title} abstract editorial artwork`}
+    >
+      {/* Atmospheric multi-stop fluid gradient surface */}
+      <div
+        className="absolute inset-0 transition-transform duration-700 ease-out"
+        style={{
+          transform: isActive ? "scale(1.06)" : "scale(1)",
+          background: `
+            radial-gradient(circle at 26% 24%, ${accentPrimary}36 0%, transparent 56%),
+            radial-gradient(circle at 76% 74%, ${accentSecondary}38 0%, transparent 58%),
+            linear-gradient(145deg, #040814 0%, #0b1434 52%, #060b1d 100%)
+          `,
+        }}
+      />
+
+      {/* Subtle architectural coordinate grid */}
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(143,155,192,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(143,155,192,0.12) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
+      />
+
+      {/* Bespoke geometric/iridescent vector composition per project */}
+      <motion.svg
+        viewBox="0 0 600 460"
+        className="relative z-10 h-full w-full"
+        animate={
+          reducedMotion
+            ? undefined
+            : {
+                scale: isActive ? 1.04 : 1,
+                rotate: isActive ? 1.2 : 0,
+              }
+        }
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <defs>
+          <linearGradient
+            id={`irid-${variant}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor={accentPrimary} stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#e84393" stopOpacity="0.55" />
+            <stop offset="100%" stopColor={accentSecondary} stopOpacity="0.9" />
+          </linearGradient>
+
+          <radialGradient id={`core-${variant}`} cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#f2f5ff" stopOpacity="0.82" />
+            <stop offset="32%" stopColor={accentPrimary} stopOpacity="0.72" />
+            <stop offset="75%" stopColor={accentSecondary} stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#040814" stopOpacity="0.1" />
+          </radialGradient>
+
+          <filter id={`soft-${variant}`} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+        </defs>
+
+        {variant === "crystalline-archive" && (
+          <g>
+            {/* Layered translucent archival planes */}
+            <circle
+              cx="300"
+              cy="230"
+              r="142"
+              fill="none"
+              stroke="rgba(212,175,55,0.32)"
+              strokeWidth="0.9"
+              strokeDasharray="4 6"
+            />
+            <circle
+              cx="300"
+              cy="230"
+              r="102"
+              fill="none"
+              stroke={`url(#irid-${variant})`}
+              strokeWidth="1.2"
+            />
+            <polygon
+              points="300,72 442,190 388,364 212,364 158,190"
+              fill={`url(#core-${variant})`}
+              fillOpacity="0.22"
+              stroke={`url(#irid-${variant})`}
+              strokeWidth="1.4"
+            />
+            <polygon
+              points="300,118 398,205 360,322 240,322 202,205"
+              fill="rgba(11,20,50,0.55)"
+              stroke="rgba(242,245,255,0.32)"
+              strokeWidth="1"
+            />
+            <line
+              x1="158"
+              y1="190"
+              x2="442"
+              y2="190"
+              stroke="rgba(34,211,238,0.45)"
+              strokeWidth="0.8"
+            />
+            <line
+              x1="300"
+              y1="72"
+              x2="300"
+              y2="364"
+              stroke="rgba(212,175,55,0.38)"
+              strokeWidth="0.8"
+            />
+            <rect
+              x="252"
+              y="182"
+              width="96"
+              height="96"
+              transform="rotate(45 300 230)"
+              fill={`url(#irid-${variant})`}
+              fillOpacity="0.34"
+              stroke="#f2f5ff"
+              strokeOpacity="0.48"
+            />
+          </g>
+        )}
+
+        {variant === "biosphere-flux" && (
+          <g>
+            {/* Orbital climate flux ribbons and iridescent sphere */}
+            <ellipse
+              cx="300"
+              cy="230"
+              rx="188"
+              ry="72"
+              transform="rotate(-18 300 230)"
+              fill="none"
+              stroke={`url(#irid-${variant})`}
+              strokeWidth="1.4"
+            />
+            <ellipse
+              cx="300"
+              cy="230"
+              rx="170"
+              ry="96"
+              transform="rotate(22 300 230)"
+              fill="none"
+              stroke="rgba(212,175,55,0.36)"
+              strokeWidth="0.9"
+            />
+            <circle
+              cx="300"
+              cy="230"
+              r="98"
+              fill={`url(#core-${variant})`}
+              fillOpacity="0.58"
+            />
+            <path
+              d="M110,260 C190,175 270,305 345,215 C415,135 460,245 505,180"
+              fill="none"
+              stroke="#00e5ff"
+              strokeWidth="1.5"
+              strokeOpacity="0.72"
+            />
+            <path
+              d="M95,292 C185,220 265,330 355,248 C435,175 465,280 515,215"
+              fill="none"
+              stroke="#ff8c42"
+              strokeWidth="1.2"
+              strokeOpacity="0.65"
+            />
+            <circle cx="426" cy="152" r="10" fill="#ff8c42" fillOpacity="0.85" />
+            <circle cx="176" cy="306" r="6" fill="#00e5ff" fillOpacity="0.85" />
+          </g>
+        )}
+
+        {variant === "neural-prism" && (
+          <g>
+            {/* Audio/video harmonic bars & timestamp constellation */}
+            {Array.from({ length: 15 }, (_, idx) => {
+              const x = 148 + idx * 22;
+              const h = 38 + Math.sin(idx * 0.72) * 58 + (idx % 3) * 18;
+              return (
+                <rect
+                  key={idx}
+                  x={x}
+                  y={230 - h / 2}
+                  width="6"
+                  height={Math.abs(h)}
+                  fill={`url(#irid-${variant})`}
+                  fillOpacity={0.35 + (idx % 4) * 0.14}
+                />
+              );
+            })}
+            <polygon
+              points="210,120 410,230 210,340"
+              fill="rgba(232,67,147,0.16)"
+              stroke={`url(#irid-${variant})`}
+              strokeWidth="1.4"
+            />
+            <circle cx="210" cy="120" r="5" fill="#22d3ee" />
+            <circle cx="410" cy="230" r="7" fill="#e84393" />
+            <circle cx="210" cy="340" r="5" fill="#d4af37" />
+            <line
+              x1="96"
+              y1="382"
+              x2="504"
+              y2="382"
+              stroke="rgba(242,245,255,0.22)"
+              strokeWidth="1"
+            />
+            <circle cx="268" cy="382" r="4" fill="#22d3ee" />
+            <circle cx="358" cy="382" r="4" fill="#e84393" />
+          </g>
+        )}
+
+        {variant === "beacon-pulse" && (
+          <g>
+            {/* Emergency detection radial telemetry & gold/coral core */}
+            {[46, 84, 124, 166].map((r, idx) => (
+              <circle
+                key={r}
+                cx="300"
+                cy="230"
+                r={r}
+                fill="none"
+                stroke={idx % 2 === 0 ? "#ff6b6b" : "#d4af37"}
+                strokeOpacity={0.58 - idx * 0.11}
+                strokeWidth={idx === 0 ? 1.6 : 1}
+                strokeDasharray={idx === 2 ? "6 6" : undefined}
+              />
+            ))}
+            <circle
+              cx="300"
+              cy="230"
+              r="30"
+              fill={`url(#core-${variant})`}
+              fillOpacity="0.9"
+            />
+            <line
+              x1="300"
+              y1="44"
+              x2="300"
+              y2="416"
+              stroke="rgba(212,175,55,0.28)"
+              strokeWidth="0.9"
+            />
+            <line
+              x1="112"
+              y1="230"
+              x2="488"
+              y2="230"
+              stroke="rgba(255,107,107,0.28)"
+              strokeWidth="0.9"
+            />
+            <path
+              d="M170,130 L300,230 L438,148"
+              fill="none"
+              stroke="#22d3ee"
+              strokeOpacity="0.55"
+              strokeWidth="1.2"
+            />
+            <circle cx="170" cy="130" r="5" fill="#22d3ee" />
+            <circle cx="438" cy="148" r="5" fill="#d4af37" />
+          </g>
+        )}
+      </motion.svg>
+
+      {/* Top/Bottom editorial vignette */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040814]/90 via-transparent to-[#040814]/35" />
+    </div>
+  );
+}

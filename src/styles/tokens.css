@@ -1,0 +1,36 @@
+:root {
+  /* Editorial Font Stacks */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Core Midnight Navy & Deep Indigo Palette */
+  --bg-midnight: #040814;
+  --bg-deep-blue: #070d22;
+  --bg-indigo: #0b1432;
+  --bg-surface: rgba(11, 20, 50, 0.56);
+  --bg-surface-elevated: rgba(14, 25, 62, 0.72);
+
+  /* Typography Colors */
+  --text-primary: #f2f5ff;
+  --text-secondary: #8f9bc0;
+  --text-muted: #5f6c94;
+
+  /* Iridescent Accents */
+  --accent-cyan: #22d3ee;
+  --accent-magenta: #e84393;
+  --accent-coral: #ff6b6b;
+  --accent-orange: #ff8c42;
+  --accent-violet: #7c5cff;
+  --accent-gold: #d4af37;
+
+  /* Hairline Borders & Grids */
+  --border-hairline: rgba(143, 155, 192, 0.16);
+  --border-hairline-strong: rgba(242, 245, 255, 0.24);
+  --border-gold: rgba(212, 175, 55, 0.38);
+  --grid-line: rgba(143, 155, 192, 0.055);
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
