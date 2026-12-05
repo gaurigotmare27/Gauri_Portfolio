@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Award } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Award, Briefcase } from "lucide-react";
 import {
-  certificationsData,
+  certificationsTimelineData,
   internshipsData,
   type ExperienceEntry,
 } from "@/data/experience";
@@ -83,6 +83,29 @@ function TimelineLedger({
             <p className="mt-2 text-sm leading-relaxed text-[#8f9bc0]">
               {entry.focus}
             </p>
+
+            {entry.needsVerification && entry.verificationNote && (
+              <div className="mt-3 inline-flex items-start gap-2 border border-[#ff8c42]/40 bg-[#ff8c42]/10 px-3 py-1.5 text-[11px] text-[#ffd6ba]">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff8c42]" />
+                <span>{entry.verificationNote}</span>
+              </div>
+            )}
+
+            {entry.credentialUrl && (
+              <div className="mt-4">
+                <a
+                  href={entry.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/cert inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[#eef2ff] transition-colors duration-300 hover:text-[#22d3ee]"
+                >
+                  <span className="border-b border-[#8f9bc0]/35 pb-0.5 transition-colors group-hover/cert:border-[#22d3ee]">
+                    View Certificate
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#22d3ee] transition-transform duration-300 group-hover/cert:translate-x-0.5 group-hover/cert:-translate-y-0.5" />
+                </a>
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
@@ -110,7 +133,7 @@ export function ExperienceSection() {
 
         <p className="max-w-sm text-sm leading-relaxed text-[#8f9bc0]">
           Hands-on engineering simulations, full-stack &amp; mobile tracks, and
-          responsible AI foundations.
+          responsible AI foundations. Every credential opens its verified record.
         </p>
       </div>
 
@@ -123,7 +146,7 @@ export function ExperienceSection() {
         <TimelineLedger
           heading="Certifications & Simulations"
           icon="certification"
-          entries={certificationsData}
+          entries={certificationsTimelineData}
         />
       </div>
     </section>

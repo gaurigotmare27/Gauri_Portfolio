@@ -21,10 +21,10 @@ export interface ProjectItem {
   artworkVariant: ArtworkVariant;
   accentPrimary: string;
   accentSecondary: string;
-  /** Configurable repository URL (set via env or directly here when ready) */
-  githubUrl: string;
-  /** Configurable live deployment URL (set via env or directly here when ready) */
-  liveUrl: string;
+  /** Exact GitHub repository URL, or null when unavailable */
+  githubUrl: string | null;
+  /** Exact deployed live URL, or null when no live deployment exists */
+  liveUrl: string | null;
   /** Optional array of local screenshot/demo paths inside /public/projects/ */
   media: {
     src: string;
@@ -62,8 +62,8 @@ export const projectsData: ProjectItem[] = [
     artworkVariant: "crystalline-archive",
     accentPrimary: "#22d3ee",
     accentSecondary: "#7c5cff",
-    githubUrl: process.env.NEXT_PUBLIC_PROJECT_RESEARCH_GITHUB ?? "",
-    liveUrl: process.env.NEXT_PUBLIC_PROJECT_RESEARCH_LIVE ?? "",
+    githubUrl: "https://github.com/atharvajoshi189/Research-Project-Repository",
+    liveUrl: null,
     media: [],
   },
   {
@@ -94,8 +94,8 @@ export const projectsData: ProjectItem[] = [
     artworkVariant: "biosphere-flux",
     accentPrimary: "#00e5ff",
     accentSecondary: "#ff8c42",
-    githubUrl: process.env.NEXT_PUBLIC_PROJECT_ECOVERSE_GITHUB ?? "",
-    liveUrl: process.env.NEXT_PUBLIC_PROJECT_ECOVERSE_LIVE ?? "",
+    githubUrl: "https://github.com/atharvajoshi189/EcoVerse",
+    liveUrl: null,
     media: [],
   },
   {
@@ -130,8 +130,8 @@ export const projectsData: ProjectItem[] = [
     artworkVariant: "neural-prism",
     accentPrimary: "#e84393",
     accentSecondary: "#22d3ee",
-    githubUrl: process.env.NEXT_PUBLIC_PROJECT_VIDEO_GITHUB ?? "",
-    liveUrl: process.env.NEXT_PUBLIC_PROJECT_VIDEO_LIVE ?? "",
+    githubUrl: "https://github.com/gaurigotmare27/Video-note-Extractor",
+    liveUrl: null,
     media: [],
   },
   {
@@ -164,8 +164,8 @@ export const projectsData: ProjectItem[] = [
     artworkVariant: "beacon-pulse",
     accentPrimary: "#ff6b6b",
     accentSecondary: "#d4af37",
-    githubUrl: process.env.NEXT_PUBLIC_PROJECT_LIFELINE_GITHUB ?? "",
-    liveUrl: process.env.NEXT_PUBLIC_PROJECT_LIFELINE_LIVE ?? "",
+    githubUrl: null,
+    liveUrl: null,
     media: [],
   },
 ];

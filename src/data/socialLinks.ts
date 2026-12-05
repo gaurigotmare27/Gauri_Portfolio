@@ -4,53 +4,40 @@ export interface SocialLinkConfig {
   href: string;
   external: boolean;
   downloadName?: string;
-  configured: boolean;
-  hint: string;
 }
 
-/**
- * Configure your live profile URLs via environment variables
- * (NEXT_PUBLIC_LINKEDIN_URL, NEXT_PUBLIC_GITHUB_URL) or directly below.
- * Never leave placeholder fake URLs in production.
- */
-const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "";
-const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL ?? "";
-const resumePath =
-  process.env.NEXT_PUBLIC_RESUME_URL ?? "/Gauri_Gotmare_Resume.pdf";
+export const socialProfileUrls = {
+  linkedin: "https://www.linkedin.com/in/gauri-gotmare-00b423338/",
+  github: "https://github.com/gaurigotmare27",
+  email: "mailto:gaurigotmare08@gmail.com",
+  resume: "/Gauri_Gotmare_Resume.pdf",
+} as const;
 
 export const socialLinks: SocialLinkConfig[] = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    href: linkedinUrl,
+    href: socialProfileUrls.linkedin,
     external: true,
-    configured: Boolean(linkedinUrl),
-    hint: "Configure NEXT_PUBLIC_LINKEDIN_URL or edit src/data/socialLinks.ts",
   },
   {
     id: "github",
     label: "GitHub",
-    href: githubUrl,
+    href: socialProfileUrls.github,
     external: true,
-    configured: Boolean(githubUrl),
-    hint: "Configure NEXT_PUBLIC_GITHUB_URL or edit src/data/socialLinks.ts",
   },
   {
     id: "email",
     label: "Email",
-    href: "mailto:gaurigotmare08@gmail.com",
+    href: socialProfileUrls.email,
     external: false,
-    configured: true,
-    hint: "gaurigotmare08@gmail.com",
   },
   {
     id: "resume",
     label: "Resume PDF",
-    href: resumePath,
+    href: socialProfileUrls.resume,
     external: false,
     downloadName: "Gauri_Gotmare_Resume.pdf",
-    configured: true,
-    hint: "Download Resume PDF",
   },
 ];
 

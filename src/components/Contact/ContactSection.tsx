@@ -16,6 +16,7 @@ import { contactEndpoints, socialLinks } from "@/data/socialLinks";
 import { EditorialLabel } from "@/components/ui/EditorialLabel";
 import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { EDITORIAL_EASE, viewportReveal } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
@@ -38,7 +39,6 @@ export function ContactSection() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [feedback, setFeedback] = useState<string>("");
-  const [unconfiguredNotice, setUnconfiguredNotice] = useState<string>("");
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
@@ -159,7 +159,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Configurable Social & Resume Actions */}
+          {/* Profiles & Resume Actions */}
           <div className="space-y-3">
             <p className="font-mono-micro text-[10px] uppercase tracking-[0.26em] text-[#8f9bc0]">
               Profiles &amp; Dossier
@@ -172,7 +172,7 @@ export function ContactSection() {
                       key={link.id}
                       href={link.href}
                       download={link.downloadName}
-                      className="inline-flex items-center gap-2 border border-[#d4af37]/60 bg-[#070d22] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+                      className="inline-flex items-center gap-2 border border-[#d4af37]/60 bg-[#070d22] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] transition-all duration-300 hover:border-[#22d3ee] hover:text-[#22d3ee] hover:shadow-[0_0_18px_rgba(34,211,238,0.16)]"
                     >
                       <Download className="h-3.5 w-3.5 text-[#d4af37]" />
                       <span>{link.label}</span>
@@ -180,42 +180,28 @@ export function ContactSection() {
                   );
                 }
 
-                if (link.configured && link.href) {
-                  return (
-                    <MagneticButton
-                      key={link.id}
-                      href={link.href}
-                      target={link.external ? "_blank" : undefined}
-                      rel={link.external ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-2 border border-[#8f9bc0]/25 bg-[#050a18] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#eef2ff] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </MagneticButton>
-                  );
-                }
+                const Icon =
+                  link.id === "linkedin"
+                    ? LinkedInIcon
+                    : link.id === "github"
+                      ? GitHubIcon
+                      : Mail;
 
                 return (
-                  <button
+                  <MagneticButton
                     key={link.id}
-                    type="button"
-                    onClick={() => setUnconfiguredNotice(link.hint)}
-                    title={link.hint}
-                    className="inline-flex items-center gap-2 border border-[#8f9bc0]/20 bg-[#050a18]/60 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#8f9bc0] transition-colors hover:border-[#d4af37]/50 hover:text-[#f2f5ff]"
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    className="group inline-flex items-center gap-2 border border-[#8f9bc0]/25 bg-[#050a18] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#eef2ff] transition-all duration-300 hover:border-[#22d3ee]/70 hover:text-[#22d3ee] hover:shadow-[0_0_18px_rgba(34,211,238,0.16)]"
                   >
+                    <Icon className="h-3.5 w-3.5 text-[#8f9bc0] transition-colors group-hover:text-[#22d3ee]" />
                     <span>{link.label}</span>
-                    <span className="font-mono-micro text-[9px] text-[#d4af37]">
-                      Config
-                    </span>
-                  </button>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </MagneticButton>
                 );
               })}
             </div>
-            {unconfiguredNotice && (
-              <p className="font-mono-micro text-[11px] text-[#d4af37]">
-                {unconfiguredNotice}
-              </p>
-            )}
           </div>
         </motion.div>
 

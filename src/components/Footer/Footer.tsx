@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { personalData } from "@/data/personal";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
+import { ProfileSocialLinks } from "@/components/ui/ProfileSocialLinks";
 
 export function Footer() {
   const reducedMotion = useReducedMotionSafe();
@@ -39,7 +40,7 @@ export function Footer() {
             Work
           </Link>
           <Link
-            href="/#experience"
+            href="/#certificates"
             className="transition-colors hover:text-[#f2f5ff]"
           >
             Experience
@@ -52,15 +53,18 @@ export function Footer() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="group inline-flex items-center gap-2.5 border border-[#8f9bc0]/25 px-4 py-2 text-[10px] uppercase tracking-[0.24em] text-[#8f9bc0] transition-colors hover:border-[#d4af37] hover:text-[#f2f5ff]"
-        >
-          <span>Back to Top</span>
-          <ArrowUp className="h-3.5 w-3.5 text-[#d4af37] transition-transform group-hover:-translate-y-0.5" />
-        </button>
+        <div className="flex items-center gap-5">
+          <ProfileSocialLinks variant="icon" />
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="group inline-flex items-center gap-2.5 border border-[#8f9bc0]/25 px-4 py-2 text-[10px] uppercase tracking-[0.24em] text-[#8f9bc0] transition-colors hover:border-[#d4af37] hover:text-[#f2f5ff]"
+          >
+            <span>Back to Top</span>
+            <ArrowUp className="h-3.5 w-3.5 text-[#d4af37] transition-transform group-hover:-translate-y-0.5" />
+          </button>
+        </div>
       </div>
 
       <div className="border-t border-[#8f9bc0]/10 py-5 text-center text-[10px] uppercase tracking-[0.24em] text-[#5f6c94]">

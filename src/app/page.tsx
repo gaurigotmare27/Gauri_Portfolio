@@ -6,7 +6,7 @@ import { HeroSection } from "@/components/Hero/HeroSection";
 import { AboutSection } from "@/components/About/AboutSection";
 import { SkillsSection } from "@/components/Skills/SkillsSection";
 import { ProjectsSection } from "@/components/Projects/ProjectsSection";
-import { ExperienceSection } from "@/components/Experience/ExperienceSection";
+import { CertificatesSection } from "@/components/Certificates/CertificatesSection";
 import { AchievementsSection } from "@/components/Achievements/AchievementsSection";
 import { ContactSection } from "@/components/Contact/ContactSection";
 import { Footer } from "@/components/Footer/Footer";
@@ -24,7 +24,7 @@ export default function HomePage() {
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
-        <ExperienceSection />
+        <CertificatesSection />
         <AchievementsSection />
         <ContactSection />
       </main>

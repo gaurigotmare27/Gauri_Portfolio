@@ -9,13 +9,13 @@ import {
   ArrowUpRight,
   Award,
   ExternalLink,
-  Github,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
 import { MaskedLineReveal } from "@/components/animations/MaskedLineReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { EDITORIAL_EASE } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
@@ -137,48 +137,35 @@ export function ProjectDetailView({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {project.githubUrl ? (
-              <MagneticButton
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[#8f9bc0]/35 bg-[#070d22] px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] hover:border-[#22d3ee]"
-              >
-                <Github className="h-3.5 w-3.5" />
-                <span>GitHub Repository</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </MagneticButton>
-            ) : (
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 border border-[#8f9bc0]/20 bg-[#050a18] px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-[#8f9bc0] transition-colors hover:border-[#d4af37]/50 hover:text-[#f2f5ff]"
-              >
-                <Github className="h-3.5 w-3.5 text-[#d4af37]" />
-                <span>Request Repository Access</span>
-              </Link>
-            )}
+          {(project.githubUrl || project.liveUrl) && (
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <MagneticButton
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 border border-[#22d3ee]/60 bg-[#0b1432] px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] transition-all duration-300 hover:bg-[#13214f] hover:shadow-[0_0_18px_rgba(34,211,238,0.2)]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 text-[#22d3ee]" />
+                  <span>View Live Project</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </MagneticButton>
+              )}
 
-            {project.liveUrl ? (
-              <MagneticButton
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[#22d3ee]/60 bg-[#0b1432] px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] hover:bg-[#13214f]"
-              >
-                <ExternalLink className="h-3.5 w-3.5 text-[#22d3ee]" />
-                <span>Live Demo</span>
-              </MagneticButton>
-            ) : (
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 border border-[#8f9bc0]/20 bg-[#050a18] px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-[#8f9bc0] transition-colors hover:border-[#22d3ee]/50 hover:text-[#f2f5ff]"
-              >
-                <ExternalLink className="h-3.5 w-3.5 text-[#22d3ee]" />
-                <span>Request Live Walkthrough</span>
-              </Link>
-            )}
-          </div>
+              {project.githubUrl && (
+                <MagneticButton
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 border border-[#8f9bc0]/35 bg-[#070d22] px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] transition-all duration-300 hover:border-[#22d3ee] hover:text-[#22d3ee] hover:shadow-[0_0_18px_rgba(124,92,255,0.2)]"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  <span>View Source Code</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </MagneticButton>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Case Study Editorial Breakdown */}

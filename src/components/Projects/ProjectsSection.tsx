@@ -8,12 +8,14 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  ExternalLink,
 } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { EditorialLabel } from "@/components/ui/EditorialLabel";
 import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { EDITORIAL_EASE } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
@@ -170,14 +172,41 @@ export function ProjectsSection() {
                         <h3 className="font-serif-editorial text-3xl font-light text-[#f2f5ff] xl:text-4xl">
                           {project.title}
                         </h3>
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="group/link inline-flex items-center gap-2 border border-[#8f9bc0]/35 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[#f2f5ff] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
-                        >
-                          <span>Case Study</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="group/live inline-flex items-center gap-2 border border-[#22d3ee]/60 bg-[#0b1432]/85 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f2f5ff] transition-all duration-300 hover:border-[#22d3ee] hover:text-[#22d3ee] hover:shadow-[0_0_16px_rgba(34,211,238,0.18)]"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5 text-[#22d3ee]" />
+                              <span>View Live Project</span>
+                            </a>
+                          )}
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="group/src inline-flex items-center gap-2 border border-[#7c5cff]/55 bg-[#070d22]/85 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#eef2ff] transition-all duration-300 hover:border-[#22d3ee] hover:text-[#22d3ee] hover:shadow-[0_0_16px_rgba(124,92,255,0.2)]"
+                            >
+                              <GitHubIcon className="h-3.5 w-3.5" />
+                              <span>View Source Code</span>
+                              <ArrowUpRight className="h-3 w-3 transition-transform group-hover/src:translate-x-0.5 group-hover/src:-translate-y-0.5" />
+                            </a>
+                          )}
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="group/link inline-flex items-center gap-2 border border-[#8f9bc0]/35 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+                          >
+                            <span>Case Study</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                          </Link>
+                        </div>
                       </div>
 
                       <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#9aa6c8]">
@@ -284,12 +313,35 @@ export function ProjectsSection() {
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {activeProject.liveUrl && (
+                  <MagneticButton
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-[#22d3ee]/60 bg-[#0b1432] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f2f5ff]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 text-[#22d3ee]" />
+                    <span>View Live Project</span>
+                  </MagneticButton>
+                )}
+                {activeProject.githubUrl && (
+                  <MagneticButton
+                    href={activeProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-[#7c5cff]/55 bg-[#070d22] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#eef2ff]"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5 text-[#22d3ee]" />
+                    <span>View Source Code</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </MagneticButton>
+                )}
                 <MagneticButton
                   href={`/projects/${activeProject.slug}`}
-                  className="inline-flex items-center gap-2 border border-[#22d3ee]/60 bg-[#0b1432] px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#f2f5ff]"
+                  className="inline-flex items-center gap-2 border border-[#8f9bc0]/40 bg-[#050a18] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#f2f5ff]"
                 >
-                  <span>Open Project Case Study</span>
+                  <span>Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#22d3ee]" />
                 </MagneticButton>
               </div>

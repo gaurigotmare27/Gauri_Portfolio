@@ -44,7 +44,7 @@ export const personalData: PersonalProfile = {
       "St. Vincent Pallotti College of Engineering and Technology, Nagpur",
     shortInstitution: "SVPCET, Nagpur",
     period: "2024–2028",
-    cgpa: "8.80",
+    cgpa: "8.83",
   },
   contact: {
     heading: "Let's create something extraordinary.",

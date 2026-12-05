@@ -8,6 +8,7 @@ import { MaskedLineReveal } from "@/components/animations/MaskedLineReveal";
 import { ParallaxWrapper } from "@/components/animations/ParallaxWrapper";
 import { EDITORIAL_EASE, viewportReveal } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
+import { ProfileSocialLinks } from "@/components/ui/ProfileSocialLinks";
 
 export function AboutSection() {
   const reducedMotion = useReducedMotionSafe();
@@ -149,6 +150,13 @@ export function AboutSection() {
                 </p>
               </motion.div>
             ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#8f9bc0]/15 pt-7">
+            <span className="font-mono-micro text-[10px] uppercase tracking-[0.26em] text-[#8f9bc0]">
+              Developer Profiles
+            </span>
+            <ProfileSocialLinks variant="editorial" />
           </div>
         </div>
       </div>

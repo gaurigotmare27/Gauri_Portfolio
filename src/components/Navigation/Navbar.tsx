@@ -9,18 +9,25 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { EDITORIAL_EASE } from "@/lib/motion";
 import { personalData } from "@/data/personal";
+import { ProfileSocialLinks } from "@/components/ui/ProfileSocialLinks";
 
 const NAV_ITEMS = [
   { id: "about", label: "ABOUT" },
   { id: "work", label: "WORK" },
-  { id: "experience", label: "EXPERIENCE" },
+  { id: "certificates", label: "EXPERIENCE" },
   { id: "contact", label: "CONTACT" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const activeSection = useActiveSection(["hero", "about", "work", "experience", "contact"]);
+  const activeSection = useActiveSection([
+    "hero",
+    "about",
+    "work",
+    "certificates",
+    "contact",
+  ]);
   const reducedMotion = useReducedMotionSafe();
 
   const [scrolled, setScrolled] = useState(false);
@@ -125,6 +132,10 @@ export function Navbar() {
                 </motion.div>
               );
             })}
+
+            <div className="ml-2 border-l border-[#8f9bc0]/20 pl-6">
+              <ProfileSocialLinks variant="icon" />
+            </div>
           </nav>
 
           {/* Mobile Menu Trigger */}
@@ -197,11 +208,14 @@ export function Navbar() {
               ))}
             </nav>
 
-            <div className="border-t border-[#8f9bc0]/15 pt-6 text-xs text-[#8f9bc0]">
-              <p className="uppercase tracking-[0.2em] text-[#d4af37]">
-                {personalData.contact.location}
-              </p>
-              <p className="mt-2">{personalData.contact.email}</p>
+            <div className="space-y-5 border-t border-[#8f9bc0]/15 pt-6 text-xs text-[#8f9bc0]">
+              <ProfileSocialLinks variant="editorial" />
+              <div>
+                <p className="uppercase tracking-[0.2em] text-[#d4af37]">
+                  {personalData.contact.location}
+                </p>
+                <p className="mt-2">{personalData.contact.email}</p>
+              </div>
             </div>
           </motion.div>
         )}
