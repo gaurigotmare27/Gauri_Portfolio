@@ -59,3 +59,24 @@ export const achievementsData: AchievementItem[] = [
       "Participated in cross-border collaborative problem-solving, translating conceptual ideas into interactive software prototypes.",
   },
 ];
+
+export interface LeadershipItem {
+  id: string;
+  index: string;
+  role: string;
+  organization: string;
+  highlights: string[];
+}
+
+export const leadershipData: LeadershipItem[] = [
+  {
+    id: "technical-event-team",
+    index: "01",
+    role: "Technical / Event Team Member",
+    organization: "Department & Student Technical Activities",
+    highlights: [
+      "Coordinated with peers to plan and execute technical and departmental events.",
+      "Contributed to team coordination, communication, and smooth execution of student-led activities.",
+    ],
+  },
+];

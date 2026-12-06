@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   marqueeTechnologies,
   skillCategories,
+  softSkillsData,
   type SkillCategory,
 } from "@/data/skills";
 import { EditorialLabel } from "@/components/ui/EditorialLabel";
@@ -180,6 +181,48 @@ export function SkillsSection() {
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {/* Soft Skills Architectural Ledger */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportReveal}
+          transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+          className="mt-10 border border-[#8f9bc0]/18 bg-[#050a18]/85 p-8 sm:p-10"
+        >
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-3">
+                <span
+                  className="font-mono-micro text-[11px] tracking-[0.24em]"
+                  style={{ color: softSkillsData.accent }}
+                >
+                  {softSkillsData.index}
+                </span>
+                <span className="h-[1px] w-6 bg-[#d4af37]/45" />
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#8f9bc0]">
+                  {softSkillsData.subtitle}
+                </span>
+              </div>
+              <h3 className="font-serif-editorial text-3xl font-light text-[#f2f5ff]">
+                {softSkillsData.title}
+              </h3>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 lg:max-w-2xl lg:justify-end">
+              {softSkillsData.items.map((skill) => (
+                <motion.span
+                  key={skill}
+                  whileHover={reducedMotion ? undefined : { y: -2 }}
+                  transition={{ duration: 0.2 }}
+                  className="border border-[#d4af37]/25 bg-[#070d22]/85 px-3.5 py-1.5 text-xs tracking-wide text-[#eef2ff] transition-colors duration-300 hover:border-[#22d3ee]/70 hover:text-[#22d3ee]"
+                >
+                  {skill}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

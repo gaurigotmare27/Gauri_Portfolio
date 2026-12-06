@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award, Sparkles } from "lucide-react";
-import { achievementsData } from "@/data/achievements";
+import { ArrowUpRight, Award, Sparkles, Users } from "lucide-react";
+import { achievementsData, leadershipData } from "@/data/achievements";
 import { EditorialLabel } from "@/components/ui/EditorialLabel";
 import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -21,7 +21,7 @@ export function AchievementsSection() {
       className="relative z-20 mx-auto max-w-[1380px] border-t border-[#8f9bc0]/15 px-6 py-28 sm:px-10 md:py-36 lg:px-14"
     >
       <div className="mb-14 space-y-5">
-        <EditorialLabel index="05" label="Honors & Hackathons" />
+        <EditorialLabel index="05" label="Honors, Hackathons & Leadership" />
         <SplitTextReveal
           as="h2"
           text="Building under pressure & recognition."
@@ -133,6 +133,52 @@ export function AchievementsSection() {
             <p className="mt-6 border-t border-[#8f9bc0]/15 pt-5 text-sm leading-relaxed text-[#8f9bc0]">
               {item.summary}
             </p>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Leadership & Responsibility Editorial Ledger */}
+      <div className="mt-14 space-y-6">
+        <div className="flex items-center gap-3 border-b border-[#8f9bc0]/18 pb-4">
+          <Users className="h-4 w-4 text-[#22d3ee]" />
+          <h3 className="text-xs font-medium uppercase tracking-[0.26em] text-[#f2f5ff]">
+            Leadership &amp; Responsibility
+          </h3>
+        </div>
+
+        {leadershipData.map((entry, idx) => (
+          <motion.div
+            key={entry.id}
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportReveal}
+            transition={{
+              duration: 0.7,
+              delay: idx * 0.08,
+              ease: EDITORIAL_EASE,
+            }}
+            className="grid grid-cols-1 gap-8 border border-[#8f9bc0]/18 bg-[#050a18]/85 p-8 lg:grid-cols-12 lg:items-start"
+          >
+            <div className="space-y-2 lg:col-span-5">
+              <span className="font-mono-micro text-[10px] uppercase tracking-[0.26em] text-[#22d3ee]">
+                {entry.organization}
+              </span>
+              <h4 className="font-serif-editorial text-2xl font-light text-[#f2f5ff] sm:text-3xl">
+                {entry.role}
+              </h4>
+            </div>
+
+            <ul className="space-y-3 border-t border-[#8f9bc0]/15 pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+              {entry.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-[#9aa6c8]"
+                >
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#d4af37]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

@@ -66,14 +66,29 @@ export function ContactSection() {
         body: JSON.stringify(form),
       });
 
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        delivered?: boolean;
+        fallback?: string;
+      };
+
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error || "Unable to send message right now.");
+      }
+
+      if (data.fallback === "mailto" && data.delivered === false) {
+        const mailtoHref = buildMailtoHref();
+        setStatus("success");
+        setFeedback(
+          "Opening your email client to send directly to gaurigotmare08@gmail.com."
+        );
+        window.location.href = mailtoHref;
+        return;
       }
 
       setStatus("success");
       setFeedback(
-        "Thank you — your message has been received. You can also reach out directly via email."
+        "Thank you — your message has been sent. You can also reach out directly via email."
       );
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {

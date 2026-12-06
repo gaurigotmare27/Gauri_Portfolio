@@ -71,6 +71,22 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
+export const softSkillsData = {
+  index: "07",
+  title: "Soft Skills",
+  subtitle: "Collaboration, Communication & Execution",
+  accent: "#d4af37",
+  items: [
+    "Problem Solving",
+    "Team Collaboration",
+    "Communication",
+    "Leadership",
+    "Adaptability",
+    "Event Coordination",
+    "Creative Thinking",
+  ],
+};
+
 export const marqueeTechnologies: string[] = skillCategories.flatMap(
   (category) => category.items
 );

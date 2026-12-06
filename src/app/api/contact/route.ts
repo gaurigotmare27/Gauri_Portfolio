@@ -30,6 +30,43 @@ export async function POST(request: Request) {
       );
     }
 
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (resendApiKey) {
+      const toEmail = process.env.CONTACT_TO_EMAIL || "gaurigotmare08@gmail.com";
+      const fromEmail =
+        process.env.CONTACT_FROM_EMAIL ||
+        "Portfolio Contact <onboarding@resend.dev>";
+
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: email,
+          subject: `[Portfolio] ${subject}`,
+          text: `From: ${name} <${email}>\n\n${message}`,
+        }),
+      });
+
+      if (!resendRes.ok) {
+        return NextResponse.json(
+          { error: "Email delivery service returned an error." },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({
+        ok: true,
+        delivered: true,
+        mode: "resend",
+        receivedAt: new Date().toISOString(),
+      });
+    }
+
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
     if (webhookUrl) {
       const upstream = await fetch(webhookUrl, {
@@ -50,11 +87,19 @@ export async function POST(request: Request) {
           { status: 502 }
         );
       }
+
+      return NextResponse.json({
+        ok: true,
+        delivered: true,
+        mode: "webhook",
+        receivedAt: new Date().toISOString(),
+      });
     }
 
     return NextResponse.json({
       ok: true,
-      delivered: true,
+      delivered: false,
+      fallback: "mailto",
       receivedAt: new Date().toISOString(),
     });
   } catch {
