@@ -17,7 +17,7 @@ A midnight-navy, iridescent, editorial portfolio website built with **Next.js (A
   - **Video Note Extractor** (`AI + Full-Stack Development`)
   - **LifeLine AI** (`AI-Powered Emergency Detection and Response Coordination`)
 - **04 — Certificates & Licenses**: Interactive, category-filtered credential showcase (Internship Certificates, Certifications, and Job Simulations) opening Google Drive `/preview` documents directly in new tabs.
-- **05 — Honors & Hackathons**: Featured award spotlight for **Third Position — AI Hackathon 2026 (Team RUDRA_4, LifeLine AI)** along with Smart India Hackathon, PCCOE Hackathon, and VIT Mauritius Hackathon participation.
+- **05 — Honors & Hackathons**: Featured award spotlights for **First Position — Envision Datathon** and **Third Position — AI Hackathon 2026 (Team RUDRA_4, LifeLine AI)**, along with Smart India Hackathon, PCCOE Hackathon, VIT Mauritius Hackathon participation, and Leadership & Responsibility.
 - **06 — Contact & Resume**: Verified social profile links (LinkedIn & GitHub), downloadable Resume PDF (`public/Gauri_Gotmare_Resume.pdf`), functional contact form backed by `POST /api/contact`, and a `mailto:` fallback.
 
 ---

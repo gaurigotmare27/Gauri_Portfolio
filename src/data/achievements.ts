@@ -5,6 +5,7 @@ export interface AchievementItem {
   event: string;
   team?: string;
   project?: string;
+  projectSlug?: string;
   badge: string;
   featured: boolean;
   accent: string;
@@ -13,12 +14,24 @@ export interface AchievementItem {
 
 export const achievementsData: AchievementItem[] = [
   {
-    id: "ai-hackathon-2026",
+    id: "envision-datathon",
     index: "01",
+    title: "First Position — Envision Datathon",
+    event: "Envision Datathon",
+    badge: "1st Place Winner",
+    featured: true,
+    accent: "#22d3ee",
+    summary:
+      "Secured First Place at the Envision Datathon through data-driven analysis, modeling, and collaborative problem-solving.",
+  },
+  {
+    id: "ai-hackathon-2026",
+    index: "02",
     title: "Third Position — AI Hackathon 2026",
     event: "AI in India – AI for India",
     team: "Team RUDRA_4",
     project: "LifeLine AI",
+    projectSlug: "lifeline-ai",
     badge: "3rd Place Award",
     featured: true,
     accent: "#d4af37",
@@ -27,7 +40,7 @@ export const achievementsData: AchievementItem[] = [
   },
   {
     id: "sih-participation",
-    index: "02",
+    index: "03",
     title: "Smart India Hackathon",
     event: "National Innovation Hackathon Participation",
     badge: "Participant",
@@ -38,7 +51,7 @@ export const achievementsData: AchievementItem[] = [
   },
   {
     id: "pccoe-hackathon",
-    index: "03",
+    index: "04",
     title: "Pimpri Chinchwad College of Engineering Hackathon",
     event: "Inter-Collegiate Hackathon Participation",
     badge: "Participant",
@@ -49,7 +62,7 @@ export const achievementsData: AchievementItem[] = [
   },
   {
     id: "vit-mauritius-hackathon",
-    index: "04",
+    index: "05",
     title: "VIT Mauritius Hackathon",
     event: "International Hackathon Participation",
     badge: "Participant",

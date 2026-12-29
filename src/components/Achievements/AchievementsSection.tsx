@@ -12,7 +12,7 @@ import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 export function AchievementsSection() {
   const reducedMotion = useReducedMotionSafe();
-  const featured = achievementsData.find((a) => a.featured);
+  const featuredAwards = achievementsData.filter((a) => a.featured);
   const participations = achievementsData.filter((a) => !a.featured);
 
   return (
@@ -31,66 +31,100 @@ export function AchievementsSection() {
         />
       </div>
 
-      {/* Distinctive Featured Presentation for LifeLine AI Award */}
-      {featured && (
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportReveal}
-          transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-          className="iridescent-border relative mb-14 overflow-hidden bg-[#070d22]/90 p-8 sm:p-12"
-        >
-          {/* Ambient radial gold & coral warmth */}
-          <div
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle, #d4af37 0%, #ff6b6b 45%, transparent 75%)",
+      {/* Distinctive Featured Presentations for Winning Awards */}
+      <div className="mb-14 space-y-6">
+        {featuredAwards.map((award, idx) => (
+          <motion.div
+            key={award.id}
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportReveal}
+            transition={{
+              duration: 0.85,
+              delay: idx * 0.08,
+              ease: EDITORIAL_EASE,
             }}
-            aria-hidden="true"
-          />
+            className="iridescent-border relative overflow-hidden bg-[#070d22]/90 p-8 sm:p-12"
+          >
+            {/* Ambient radial glow */}
+            <div
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
+              style={{
+                background: `radial-gradient(circle, ${award.accent} 0%, #7c5cff 45%, transparent 75%)`,
+              }}
+              aria-hidden="true"
+            />
 
-          <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-4 lg:col-span-8">
-              <div className="inline-flex items-center gap-2.5 border border-[#d4af37]/50 bg-[#040814]/80 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.26em] text-[#d4af37]">
-                <Award className="h-3.5 w-3.5" />
-                <span>{featured.badge}</span>
-              </div>
-
-              <h3 className="font-serif-editorial text-3xl font-light leading-tight text-[#f2f5ff] sm:text-5xl">
-                {featured.title}
-              </h3>
-
-              <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#ff6b6b]">
-                {featured.event} &mdash; {featured.team}
-              </p>
-
-              <p className="max-w-2xl text-sm leading-relaxed text-[#9aa6c8] sm:text-base">
-                {featured.summary}
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start gap-4 border-t border-[#8f9bc0]/20 pt-6 lg:col-span-4 lg:items-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-              <div className="lg:text-right">
-                <p className="font-mono-micro text-[10px] uppercase tracking-[0.26em] text-[#8f9bc0]">
-                  Awarded Project
-                </p>
-                <p className="font-serif-editorial mt-1 text-3xl italic text-[#f2f5ff]">
-                  {featured.project}
-                </p>
-              </div>
-
-              <MagneticButton
-                href="/projects/lifeline-ai"
-                className="inline-flex items-center gap-2.5 border border-[#d4af37]/60 bg-[#040814] px-5 py-3 text-[10px] font-medium uppercase tracking-[0.24em] text-[#f2f5ff] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+            <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div
+                className={`space-y-4 ${
+                  award.project ? "lg:col-span-8" : "lg:col-span-9"
+                }`}
               >
-                <span>View LifeLine AI Case Study</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#d4af37]" />
-              </MagneticButton>
+                <div
+                  className="inline-flex items-center gap-2.5 border bg-[#040814]/80 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.26em]"
+                  style={{
+                    borderColor: `${award.accent}80`,
+                    color: award.accent,
+                  }}
+                >
+                  <Award className="h-3.5 w-3.5" />
+                  <span>{award.badge}</span>
+                </div>
+
+                <h3 className="font-serif-editorial text-3xl font-light leading-tight text-[#f2f5ff] sm:text-5xl">
+                  {award.title}
+                </h3>
+
+                <p
+                  className="text-xs font-medium uppercase tracking-[0.24em]"
+                  style={{ color: award.accent }}
+                >
+                  {award.event}
+                  {award.team ? ` — ${award.team}` : ""}
+                </p>
+
+                <p className="max-w-2xl text-sm leading-relaxed text-[#9aa6c8] sm:text-base">
+                  {award.summary}
+                </p>
+              </div>
+
+              {award.project && award.projectSlug ? (
+                <div className="flex flex-col items-start gap-4 border-t border-[#8f9bc0]/20 pt-6 lg:col-span-4 lg:items-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                  <div className="lg:text-right">
+                    <p className="font-mono-micro text-[10px] uppercase tracking-[0.26em] text-[#8f9bc0]">
+                      Awarded Project
+                    </p>
+                    <p className="font-serif-editorial mt-1 text-3xl italic text-[#f2f5ff]">
+                      {award.project}
+                    </p>
+                  </div>
+
+                  <MagneticButton
+                    href={`/projects/${award.projectSlug}`}
+                    className="inline-flex items-center gap-2.5 border border-[#d4af37]/60 bg-[#040814] px-5 py-3 text-[10px] font-medium uppercase tracking-[0.24em] text-[#f2f5ff] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+                  >
+                    <span>View {award.project} Case Study</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#d4af37]" />
+                  </MagneticButton>
+                </div>
+              ) : (
+                <div className="flex flex-col items-start border-t border-[#8f9bc0]/20 pt-6 lg:col-span-3 lg:items-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                  <span className="font-mono-micro text-[10px] uppercase tracking-[0.26em] text-[#8f9bc0]">
+                    Honor {award.index}
+                  </span>
+                  <p
+                    className="font-serif-editorial mt-1 text-4xl font-light tracking-wide"
+                    style={{ color: award.accent }}
+                  >
+                    1st Place
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
-        </motion.div>
-      )}
+          </motion.div>
+        ))}
+      </div>
 
       {/* Hackathon Participation Ledger */}
       <div className="grid grid-cols-1 gap-px bg-[#8f9bc0]/15 md:grid-cols-3">
