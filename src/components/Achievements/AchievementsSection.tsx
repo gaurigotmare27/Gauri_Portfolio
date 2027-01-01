@@ -98,6 +98,7 @@ export function AchievementsSection() {
                 >
                   {award.event}
                   {award.team ? ` — ${award.team}` : ""}
+                  {award.date ? ` — ${award.date}` : ""}
                 </p>
 
                 <p className="max-w-2xl text-sm leading-relaxed text-[#9aa6c8] sm:text-base">

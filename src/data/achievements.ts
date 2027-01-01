@@ -3,6 +3,7 @@ export interface AchievementItem {
   index: string;
   title: string;
   event: string;
+  date?: string;
   team?: string;
   project?: string;
   projectSlug?: string;
@@ -16,19 +17,22 @@ export const achievementsData: AchievementItem[] = [
   {
     id: "envision-datathon",
     index: "01",
-    title: "First Position — Envision Datathon",
-    event: "Envision Datathon",
+    title: "1st Position — Envision Datathon Hackathon 2026",
+    event: "Envision Datathon Hackathon 2026",
+    date: "19–20 December 2026",
+    team: "Team Who_cares",
     badge: "1st Place Winner",
     featured: true,
     accent: "#22d3ee",
     summary:
-      "Secured First Place at the Envision Datathon through data-driven analysis, modeling, and collaborative problem-solving.",
+      "Secured First Position at the Envision Datathon Hackathon 2026 alongside Team Who_cares through data-driven analysis, modeling, and collaborative problem-solving.",
   },
   {
     id: "ai-hackathon-2026",
     index: "02",
     title: "Third Position — AI Hackathon 2026",
     event: "AI in India – AI for India",
+    date: "15–16 October 2026",
     team: "Team RUDRA_4",
     project: "LifeLine AI",
     projectSlug: "lifeline-ai",

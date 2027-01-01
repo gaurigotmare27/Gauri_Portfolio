@@ -40,7 +40,7 @@ export function AboutSection() {
     mouseY.set(0);
   };
 
-  const numericCgpa = Number.parseFloat(personalData.education.cgpa) || 8.83;
+  const numericCgpa = Number.parseFloat(personalData.education.cgpa) || 8.87;
 
   return (
     <section

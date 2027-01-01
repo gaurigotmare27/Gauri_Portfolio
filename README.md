@@ -9,7 +9,7 @@ A midnight-navy, iridescent, editorial portfolio website built with **Next.js (A
 ## Overview & Sections
 
 - **Hero Stage**: Full-bleed transparent WebGL GLSL iridescent silk-ribbon shader with cursor-reactive refraction ripples, counter-rotating astrolabe aperture rings, traveling orbital light pulses, staggered serif character reveal (`GAURI GOTMARE`), and scroll-driven exit parallax.
-- **01 — About**: Asymmetric editorial biography and academic credentials (`B.Tech Computer Engineering`, St. Vincent Pallotti College of Engineering and Technology, Nagpur — `2024–2028`, `CGPA: 8.83`).
+- **01 — About**: Asymmetric editorial biography and academic credentials (`B.Tech Computer Engineering`, St. Vincent Pallotti College of Engineering and Technology, Nagpur — `2024–2028`, `CGPA: 8.87`).
 - **02 — Technical Craft & Stack**: Dual-track horizontal scrolling typography marquee and interactive discipline filter tabs across Programming, Web Development, Databases, AI / ML, Tools, and Core Concepts.
 - **03 — Selected Works**: Expanding horizontal rectangular project panels with bespoke generative SVG artwork and dedicated `/projects/[slug]` case study routes:
   - **Research Repository** (`Full-Stack Web Application`)
@@ -17,7 +17,7 @@ A midnight-navy, iridescent, editorial portfolio website built with **Next.js (A
   - **Video Note Extractor** (`AI + Full-Stack Development`)
   - **LifeLine AI** (`AI-Powered Emergency Detection and Response Coordination`)
 - **04 — Certificates & Licenses**: Interactive, category-filtered credential showcase (Internship Certificates, Certifications, and Job Simulations) opening Google Drive `/preview` documents directly in new tabs.
-- **05 — Honors & Hackathons**: Featured award spotlights for **First Position — Envision Datathon** and **Third Position — AI Hackathon 2026 (Team RUDRA_4, LifeLine AI)**, along with Smart India Hackathon, PCCOE Hackathon, VIT Mauritius Hackathon participation, and Leadership & Responsibility.
+- **05 — Honors & Hackathons**: Featured award spotlights for **1st Position — Envision Datathon Hackathon 2026 (Team Who_cares)** and **Third Position — AI Hackathon 2026 (Team RUDRA_4, LifeLine AI)**, along with Smart India Hackathon, PCCOE Hackathon, VIT Mauritius Hackathon participation, and Leadership & Responsibility.
 - **06 — Contact & Resume**: Verified social profile links (LinkedIn & GitHub), downloadable Resume PDF (`public/Gauri_Gotmare_Resume.pdf`), functional contact form backed by `POST /api/contact`, and a `mailto:` fallback.
 
 ---
