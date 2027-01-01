@@ -62,12 +62,19 @@ export function CertificatesSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`border px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors ${
+                className={`relative border px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors ${
                   active
-                    ? "border-[#22d3ee]/60 bg-[#0b1432] text-[#f2f5ff]"
+                    ? "border-[#22d3ee]/60 text-[#f2f5ff]"
                     : "border-[#8f9bc0]/20 text-[#8f9bc0] hover:border-[#8f9bc0]/45 hover:text-[#f2f5ff]"
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="cert-tab-pill"
+                    transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                    className="absolute inset-0 -z-10 bg-[#0b1432]"
+                  />
+                )}
                 {category}
               </button>
             );
@@ -90,13 +97,21 @@ export function CertificatesSection() {
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportReveal}
+              whileHover={reducedMotion ? undefined : { y: -4 }}
               transition={{
                 duration: 0.65,
                 delay: idx * 0.06,
                 ease: EDITORIAL_EASE,
               }}
-              className="group relative flex flex-col justify-between bg-[#040814] p-7 transition-colors duration-500 hover:bg-[#070f28]"
+              className="group relative flex flex-col justify-between overflow-hidden bg-[#040814] p-7 transition-colors duration-500 hover:bg-[#070f28]"
             >
+              {/* Diagonal Sheen Sweep */}
+              {!reducedMotion && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#22d3ee]/10 to-transparent transition-transform duration-1000 group-hover:translate-x-[340%]"
+                />
+              )}
               {/* Hover Top Accent Hairline */}
               <span
                 className="absolute inset-x-0 top-0 h-[1px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"

@@ -53,10 +53,17 @@ export function SkillsSection() {
               onClick={() => setActiveCategoryId("all")}
               className={`relative border px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors ${
                 activeCategoryId === "all"
-                  ? "border-[#22d3ee]/60 bg-[#0b1432] text-[#f2f5ff]"
+                  ? "border-[#22d3ee]/60 text-[#f2f5ff]"
                   : "border-[#8f9bc0]/20 text-[#8f9bc0] hover:border-[#8f9bc0]/45 hover:text-[#f2f5ff]"
               }`}
             >
+              {activeCategoryId === "all" && (
+                <motion.span
+                  layoutId="skills-tab-pill"
+                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                  className="absolute inset-0 -z-10 bg-[#0b1432]"
+                />
+              )}
               All Disciplines
             </button>
             {skillCategories.map((cat) => {
@@ -70,10 +77,17 @@ export function SkillsSection() {
                   onClick={() => setActiveCategoryId(cat.id)}
                   className={`relative border px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors ${
                     isSelected
-                      ? "border-[#22d3ee]/60 bg-[#0b1432] text-[#f2f5ff]"
+                      ? "border-[#22d3ee]/60 text-[#f2f5ff]"
                       : "border-[#8f9bc0]/20 text-[#8f9bc0] hover:border-[#8f9bc0]/45 hover:text-[#f2f5ff]"
                   }`}
                 >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="skills-tab-pill"
+                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 -z-10 bg-[#0b1432]"
+                    />
+                  )}
                   {cat.title}
                 </button>
               );
@@ -135,8 +149,15 @@ export function SkillsSection() {
                   delay: idx * 0.06,
                   ease: EDITORIAL_EASE,
                 }}
-                className="group relative flex flex-col justify-between bg-[#040814] p-8 transition-colors duration-500 hover:bg-[#070f28]"
+                className="group relative flex flex-col justify-between overflow-hidden bg-[#040814] p-8 transition-colors duration-500 hover:bg-[#070f28]"
               >
+                {/* Hover Diagonal Shimmer */}
+                {!reducedMotion && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#22d3ee]/10 to-transparent transition-transform duration-1000 group-hover:translate-x-[340%]"
+                  />
+                )}
                 {/* Top Accent Hairline */}
                 <span
                   className="absolute inset-x-0 top-0 h-[1px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
@@ -166,11 +187,18 @@ export function SkillsSection() {
 
                 {/* Animated Technology Labels (No Percentage Bars) */}
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {category.items.map((item) => (
+                  {category.items.map((item, itemIdx) => (
                     <motion.span
                       key={item}
-                      whileHover={reducedMotion ? undefined : { y: -2 }}
-                      transition={{ duration: 0.2 }}
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={viewportReveal}
+                      transition={{
+                        duration: 0.45,
+                        delay: itemIdx * 0.04,
+                        ease: EDITORIAL_EASE,
+                      }}
+                      whileHover={reducedMotion ? undefined : { y: -3, scale: 1.03 }}
                       className="border border-[#8f9bc0]/20 bg-[#0b1432]/65 px-3 py-1.5 text-xs tracking-wide text-[#eef2ff] transition-colors duration-300 group-hover:border-[#8f9bc0]/35 hover:border-[#22d3ee]/70 hover:text-[#22d3ee]"
                     >
                       {item}
@@ -210,11 +238,18 @@ export function SkillsSection() {
             </div>
 
             <div className="flex flex-wrap gap-2.5 lg:max-w-2xl lg:justify-end">
-              {softSkillsData.items.map((skill) => (
+              {softSkillsData.items.map((skill, sIdx) => (
                 <motion.span
                   key={skill}
-                  whileHover={reducedMotion ? undefined : { y: -2 }}
-                  transition={{ duration: 0.2 }}
+                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={viewportReveal}
+                  transition={{
+                    duration: 0.45,
+                    delay: sIdx * 0.045,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  whileHover={reducedMotion ? undefined : { y: -3, scale: 1.03 }}
                   className="border border-[#d4af37]/25 bg-[#070d22]/85 px-3.5 py-1.5 text-xs tracking-wide text-[#eef2ff] transition-colors duration-300 hover:border-[#22d3ee]/70 hover:text-[#22d3ee]"
                 >
                   {skill}

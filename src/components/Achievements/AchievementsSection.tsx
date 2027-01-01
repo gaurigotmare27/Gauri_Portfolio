@@ -39,13 +39,29 @@ export function AchievementsSection() {
             initial={reducedMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportReveal}
+            whileHover={reducedMotion ? undefined : { y: -3 }}
             transition={{
               duration: 0.85,
               delay: idx * 0.08,
               ease: EDITORIAL_EASE,
             }}
-            className="iridescent-border relative overflow-hidden bg-[#070d22]/90 p-8 sm:p-12"
+            className="group iridescent-border relative overflow-hidden bg-[#070d22]/90 p-8 sm:p-12"
           >
+            {/* Periodic Subtle Iridescent Shimmer */}
+            {!reducedMotion && (
+              <motion.span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-[#22d3ee]/8 to-transparent"
+                animate={{ x: ["0%", "420%"] }}
+                transition={{
+                  duration: 5.5,
+                  repeat: Infinity,
+                  repeatDelay: 3.5,
+                  delay: idx * 1.2,
+                  ease: "easeInOut",
+                }}
+              />
+            )}
             {/* Ambient radial glow */}
             <div
               className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
@@ -134,13 +150,19 @@ export function AchievementsSection() {
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportReveal}
+            whileHover={reducedMotion ? undefined : { y: -4 }}
             transition={{
               duration: 0.65,
               delay: idx * 0.08,
               ease: EDITORIAL_EASE,
             }}
-            className="group relative flex flex-col justify-between bg-[#040814] p-8 transition-colors duration-500 hover:bg-[#070d22]"
+            className="group relative flex flex-col justify-between overflow-hidden bg-[#040814] p-8 transition-colors duration-500 hover:bg-[#070d22]"
           >
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[1px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
+              style={{ backgroundColor: item.accent }}
+            />
             <div>
               <div className="flex items-center justify-between">
                 <span

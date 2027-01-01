@@ -1,17 +1,46 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { personalData } from "@/data/personal";
 import { EditorialLabel } from "@/components/ui/EditorialLabel";
 import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
 import { MaskedLineReveal } from "@/components/animations/MaskedLineReveal";
 import { ParallaxWrapper } from "@/components/animations/ParallaxWrapper";
+import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 import { EDITORIAL_EASE, viewportReveal } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { ProfileSocialLinks } from "@/components/ui/ProfileSocialLinks";
 
 export function AboutSection() {
   const reducedMotion = useReducedMotionSafe();
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion || !cardRef.current) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleCardLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const numericCgpa = Number.parseFloat(personalData.education.cgpa) || 8.83;
 
   return (
     <section
@@ -28,7 +57,7 @@ export function AboutSection() {
 
       {/* Asymmetric 12-Column Editorial Composition */}
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-        {/* Left Column: Oversized Statement + Architectural Monograph Plate + Education */}
+        {/* Left Column: Oversized Statement + Interactive 3D Monograph Plate */}
         <div className="lg:col-span-5">
           <SplitTextReveal
             as="h2"
@@ -38,53 +67,69 @@ export function AboutSection() {
             className="font-serif-editorial text-4xl font-light leading-[1.08] tracking-tight text-[#f2f5ff] sm:text-5xl"
           />
 
-          {/* Abstract Iridescent Editorial Plate (Parallax) */}
+          {/* Interactive 3D Tilt Monograph Plate */}
           <ParallaxWrapper offset={22} className="mt-12">
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewportReveal}
-              transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
-              className="iridescent-border relative overflow-hidden bg-[#070d22]/85 p-7 sm:p-8"
-            >
-              {/* Decorative architectural corner marks */}
-              <span className="absolute top-3 left-3 h-2 w-2 border-t border-l border-[#d4af37]/70" />
-              <span className="absolute right-3 bottom-3 h-2 w-2 border-r border-b border-[#22d3ee]/70" />
+            <div style={{ perspective: "1000px" }}>
+              <motion.div
+                ref={cardRef}
+                onMouseMove={handleCardMove}
+                onMouseLeave={handleCardLeave}
+                style={reducedMotion ? undefined : { rotateX, rotateY }}
+                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportReveal}
+                transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+                className="group iridescent-border relative overflow-hidden bg-[#070d22]/85 p-7 will-change-transform sm:p-8"
+              >
+                {/* Animated Shimmer Sweep on Hover */}
+                {!reducedMotion && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-[#22d3ee]/10 to-transparent transition-transform duration-1000 group-hover:translate-x-[340%]"
+                  />
+                )}
 
-              <div className="flex items-center justify-between border-b border-[#8f9bc0]/15 pb-4">
-                <span className="font-mono-micro text-[10px] uppercase tracking-[0.28em] text-[#d4af37]">
-                  Academic Foundation
-                </span>
-                <span className="font-mono-micro text-[10px] tracking-[0.2em] text-[#22d3ee]">
-                  {personalData.education.period}
-                </span>
-              </div>
+                {/* Decorative architectural corner marks */}
+                <span className="absolute top-3 left-3 h-2 w-2 border-t border-l border-[#d4af37]/70 transition-all duration-300 group-hover:h-3 group-hover:w-3" />
+                <span className="absolute right-3 bottom-3 h-2 w-2 border-r border-b border-[#22d3ee]/70 transition-all duration-300 group-hover:h-3 group-hover:w-3" />
 
-              <div className="mt-6 space-y-5">
-                <div>
-                  <p className="font-serif-editorial text-2xl font-normal text-[#f2f5ff]">
-                    {personalData.education.degree}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#8f9bc0]">
-                    {personalData.education.institution}
-                  </p>
-                </div>
-
-                <div
-                  data-gsap-rule
-                  className="h-[1px] w-full bg-gradient-to-r from-[#22d3ee]/45 via-[#e84393]/35 to-[#d4af37]/45"
-                />
-
-                <div className="flex items-baseline justify-between pt-1">
-                  <span className="text-[11px] uppercase tracking-[0.24em] text-[#8f9bc0]">
-                    Cumulative CGPA
+                <div className="flex items-center justify-between border-b border-[#8f9bc0]/15 pb-4">
+                  <span className="font-mono-micro text-[10px] uppercase tracking-[0.28em] text-[#d4af37]">
+                    Academic Foundation
                   </span>
-                  <span className="font-serif-editorial text-4xl font-light tracking-wide text-[#f2f5ff]">
-                    {personalData.education.cgpa}
+                  <span className="font-mono-micro text-[10px] tracking-[0.2em] text-[#22d3ee]">
+                    {personalData.education.period}
                   </span>
                 </div>
-              </div>
-            </motion.div>
+
+                <div className="mt-6 space-y-5">
+                  <div>
+                    <p className="font-serif-editorial text-2xl font-normal text-[#f2f5ff]">
+                      {personalData.education.degree}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#8f9bc0]">
+                      {personalData.education.institution}
+                    </p>
+                  </div>
+
+                  <div
+                    data-gsap-rule
+                    className="h-[1px] w-full bg-gradient-to-r from-[#22d3ee]/45 via-[#e84393]/35 to-[#d4af37]/45"
+                  />
+
+                  <div className="flex items-baseline justify-between pt-1">
+                    <span className="text-[11px] uppercase tracking-[0.24em] text-[#8f9bc0]">
+                      Cumulative CGPA
+                    </span>
+                    <AnimatedCounter
+                      target={numericCgpa}
+                      decimals={2}
+                      className="font-serif-editorial text-4xl font-light tracking-wide text-[#f2f5ff]"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </ParallaxWrapper>
         </div>
 
@@ -132,12 +177,13 @@ export function AboutSection() {
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={viewportReveal}
+                whileHover={reducedMotion ? undefined : { y: -3 }}
                 transition={{
                   duration: 0.7,
                   delay: 0.1 * i,
                   ease: EDITORIAL_EASE,
                 }}
-                className="group space-y-2"
+                className="group relative space-y-2 pb-3"
               >
                 <span className="font-mono-micro text-[10px] tracking-[0.24em] text-[#d4af37]">
                   {pillar.num}
@@ -148,6 +194,10 @@ export function AboutSection() {
                 <p className="text-xs leading-relaxed text-[#8f9bc0]">
                   {pillar.detail}
                 </p>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[1px] origin-left scale-x-0 bg-gradient-to-r from-[#22d3ee] to-transparent transition-transform duration-500 group-hover:scale-x-100"
+                />
               </motion.div>
             ))}
           </div>
